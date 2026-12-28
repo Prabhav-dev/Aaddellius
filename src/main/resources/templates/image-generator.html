@@ -13,10 +13,35 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-lg-8 col-md-10">
-            <h1 class="display-5 text-center text-light mb-4">Text-to-Image Generator</h1>
+            <h1 class="display-5 text-center text-light mb-2">Text-to-Image Generator</h1>
+            <p class="text-center text-info mb-4">
+                <span class="badge bg-info text-dark">Demo Mode</span>
+                Generates labeled local preview images (1&ndash;4 images, 256x256 to 1024x1024).
+            </p>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                    <label for="image-size-select" class="form-label text-light">Image Size</label>
+                    <select id="image-size-select" class="form-select">
+                        <option value="256x256">256x256</option>
+                        <option value="512x512" selected>512x512</option>
+                        <option value="1024x1024">1024x1024</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="image-count-select" class="form-label text-light">Number of Images</label>
+                    <select id="image-count-select" class="form-select">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+            </div>
 
             <div class="input-group mb-4">
-                <input type="text" id="image-prompt-input" class="form-control" placeholder="Enter your image prompt (e.g., 'a cat flying in space')..." aria-label="Image prompt">
+                <input type="text" id="image-prompt-input" class="form-control" minlength="3" maxlength="500"
+                       placeholder="Enter your image prompt (3-500 chars, e.g., 'a cat flying in space')..." aria-label="Image prompt">
                 <button class="btn btn-primary" type="button" id="generate-image-btn">
                     <i class="fas fa-magic"></i> Generate Image
                 </button>
@@ -33,70 +58,83 @@
                 </div>
                 <p class="text-primary mt-2">Generating image...</p>
             </div>
-
         </div>
     </div>
 </div>
 
 <div th:replace="fragments/header :: bootstrap_js"></div>
 
-<script th:inline="javascript">
+<script>
     const imagePromptInput = document.getElementById('image-prompt-input');
+    const imageSizeSelect = document.getElementById('image-size-select');
+    const imageCountSelect = document.getElementById('image-count-select');
     const generateImageBtn = document.getElementById('generate-image-btn');
     const imageDisplayArea = document.getElementById('image-display-area');
-    const imagePlaceholder = document.getElementById('image-placeholder');
     const loadingSpinner = document.getElementById('loading-spinner');
+
+    function showMessage(text, cssClass) {
+        imageDisplayArea.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = cssClass;
+        p.textContent = text;
+        imageDisplayArea.appendChild(p);
+    }
 
     generateImageBtn.addEventListener('click', async () => {
         const prompt = imagePromptInput.value.trim();
-        if (!prompt) {
-            alert("Please enter a prompt for the image!");
+        if (prompt.length < 3 || prompt.length > 500) {
+            showMessage('Prompt must be between 3 and 500 characters.', 'text-warning mt-3');
             return;
         }
 
-        imageDisplayArea.innerHTML = ''; // Clear previous images/placeholder
-        loadingSpinner.style.display = 'block'; // Show spinner
-        generateImageBtn.disabled = true; // Disable button
+        imageDisplayArea.innerHTML = '';
+        loadingSpinner.style.display = 'block';
+        generateImageBtn.disabled = true;
 
         try {
             const response = await fetch('/api/imagegen/generate', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ prompt: prompt })
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    prompt: prompt,
+                    size: imageSizeSelect.value,
+                    numberOfImages: Number(imageCountSelect.value)
+                })
             });
 
+            const data = await response.json().catch(() => ({}));
             if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+                throw new Error(data.message || data.error || `Request failed (${response.status})`);
             }
 
-            const data = await response.json();
+            if (data.notice) {
+                const badge = document.createElement('div');
+                badge.className = 'alert alert-info py-2 mb-3';
+                badge.textContent = data.notice;
+                imageDisplayArea.appendChild(badge);
+            }
 
             if (data.imageUrls && data.imageUrls.length > 0) {
                 data.imageUrls.forEach(url => {
                     const img = document.createElement('img');
                     img.src = url;
                     img.alt = prompt;
-                    img.classList.add('img-fluid', 'rounded', 'mt-3'); // Bootstrap classes for responsive images
+                    img.classList.add('img-fluid', 'rounded', 'mt-3');
                     img.style.maxWidth = '100%';
                     img.style.height = 'auto';
-                    img.style.display = 'block'; // Ensure it's a block element
-                    img.style.margin = '10px auto'; // Center the image
+                    img.style.display = 'block';
+                    img.style.margin = '10px auto';
                     imageDisplayArea.appendChild(img);
                 });
-            } else if (data.error) {
-                imageDisplayArea.innerHTML = `<p class="text-danger mt-3">Error: ${data.error}</p>`;
             } else {
-                imageDisplayArea.innerHTML = `<p class="text-warning mt-3">No images generated for that prompt.</p>`;
+                showMessage('No images generated for that prompt.', 'text-warning mt-3');
             }
-
         } catch (error) {
             console.error('Error generating image:', error);
-            imageDisplayArea.innerHTML = `<p class="text-danger mt-3">Failed to generate image. Please check console.</p>`;
+            showMessage(error.message || 'Failed to generate image.', 'text-danger mt-3');
         } finally {
-            loadingSpinner.style.display = 'none'; // Hide spinner
-            generateImageBtn.disabled = false; // Re-enable button
+            loadingSpinner.style.display = 'none';
+            generateImageBtn.disabled = false;
         }
     });
 </script>
