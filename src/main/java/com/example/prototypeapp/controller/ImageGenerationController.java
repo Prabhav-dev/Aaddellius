@@ -3,6 +3,8 @@ package com.example.prototypeapp.controller;
 import com.example.prototypeapp.api.ImageRequest;
 import com.example.prototypeapp.api.ImageResponse;
 import com.example.prototypeapp.service.ImageGenerationService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +24,8 @@ public class ImageGenerationController {
     }
 
     @PostMapping("/generate")
-    public ImageResponse generateImage(@Valid @RequestBody ImageRequest request) {
-        return imageGenerationService.generateImage(request);
+    public ImageResponse generateImage(@Valid @RequestBody ImageRequest request, HttpServletRequest httpRequest) {
+        HttpSession session = httpRequest.getSession(true);
+        return imageGenerationService.generateImage(request, session.getId());
     }
 }

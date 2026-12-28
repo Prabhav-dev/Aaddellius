@@ -9,5 +9,15 @@ services:
         value: "8080"
       - key: AI_GEMINI_MODEL
         value: gemini-2.5-flash
+      - key: AI_GEMINI_IMAGE_MODEL
+        value: gemini-2.5-flash-image
       - key: AI_SERVICE_API_KEY
         sync: false
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SPRING_DATASOURCE_DRIVER_CLASS_NAME
+        value: org.postgresql.Driver

@@ -31,4 +31,14 @@ public class HomeController {
     public String imageGeneratorPage() {
         return "image-generator"; // Renders src/main/resources/templates/image-generator.html
     }
+
+    @GetMapping("/connection")
+    public String connectionPage() {
+        return "connection"; // Renders src/main/resources/templates/connection.html
+    }
+
+    @GetMapping("/product")
+    public String productPage() {
+        return "product"; // Renders src/main/resources/templates/product.html
+    }
 }

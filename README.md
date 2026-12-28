@@ -67,8 +67,10 @@ A Spring Boot 3 + Thymeleaf web application featuring a backend-proxied Gemini A
 | --- | --- | --- |
 | `PORT` | `8080` | HTTP server port |
 | `AI_SERVICE_API_KEY` | *(empty)* | Google Gemini API key (server-side only) |
-| `AI_GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model ID |
-| `SPRING_DATASOURCE_URL` | `jdbc:h2:mem:aaddellius;DB_CLOSE_DELAY=-1` | JDBC URL (also supports `MYSQL_URL`) |
+| `AI_GEMINI_MODEL` | `gemini-2.5-flash` | Gemini text/chat model ID |
+| `AI_GEMINI_IMAGE_MODEL` | `gemini-2.5-flash-image` | Gemini image generation model ID |
+| `AI_IMAGE_RATE_LIMIT_MAX` | `10` | Max live image requests per session window |
+| `SPRING_DATASOURCE_URL` | `jdbc:h2:mem:aaddellius;DB_CLOSE_DELAY=-1` | JDBC URL (e.g. `jdbc:postgresql://host:5432/db` on Render) |
 | `SPRING_DATASOURCE_USERNAME` | `sa` | Database username (also supports `MYSQL_USERNAME`) |
 | `SPRING_DATASOURCE_PASSWORD` | *(empty)* | Database password (also supports `MYSQL_PASSWORD`) |
 | `SPRING_DATASOURCE_DRIVER_CLASS_NAME` | `org.h2.Driver` | JDBC driver class |
@@ -80,4 +82,5 @@ This repository includes a multi-stage `Dockerfile` (Java 21) and a `render.yaml
 1. Push the repository to GitHub.
 2. In the [Render Dashboard](https://dashboard.render.com/), choose **New + -> Blueprint** and select this repository.
 3. Render will build the Docker image using `Dockerfile` and bind to `PORT`.
-4. Add `AI_SERVICE_API_KEY` in Render's **Environment** settings (and optionally `SPRING_DATASOURCE_*` if connecting an external PostgreSQL or MySQL database).
+4. Add `AI_SERVICE_API_KEY` in Render's **Environment** settings.
+5. To persist entrepreneur profiles and map pins across deploys, create a PostgreSQL (or MySQL) database in Render and set `SPRING_DATASOURCE_URL` (e.g. `jdbc:postgresql://<host>:5432/<db>`), `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, and `SPRING_DATASOURCE_DRIVER_CLASS_NAME` (`org.postgresql.Driver` or `com.mysql.cj.jdbc.Driver`).

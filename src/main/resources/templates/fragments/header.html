@@ -36,6 +36,15 @@
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/product}">Product</a>
                 </li>
+                <li class="nav-item d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
+                    <label for="bg-theme-select" class="visually-hidden">Background theme</label>
+                    <select id="bg-theme-select" class="form-select form-select-sm theme-picker-select" aria-label="Background theme">
+                        <option value="default">Theme: Dark Slate</option>
+                        <option value="brushed-titanium">Brushed Titanium</option>
+                        <option value="dark-gunmetal">Dark Gunmetal</option>
+                        <option value="anodized-steel">Anodized Steel</option>
+                    </select>
+                </li>
             </ul>
         </div>
     </div>
@@ -45,6 +54,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
             crossorigin="anonymous"></script>
+    <script th:src="@{/js/theme-picker.js}"></script>
 </th:block>
 
 </body>

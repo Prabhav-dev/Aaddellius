@@ -68,7 +68,7 @@
 </head>
 <body>
 
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -92,7 +92,7 @@
     </div>
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 
 <script th:inline="none">
     const chatWindow = document.getElementById('chat-window');

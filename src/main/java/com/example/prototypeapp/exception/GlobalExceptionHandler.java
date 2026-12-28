@@ -47,7 +47,8 @@ public class GlobalExceptionHandler {
     // 3. HANDLER FOR SERVICE-LEVEL REST API EXCEPTIONS
     @ExceptionHandler({
             ImageGenerationFailedException.class,
-            ChatbotServiceException.class
+            ChatbotServiceException.class,
+            IllegalArgumentException.class
     })
     public ResponseEntity<ErrorResponse> handleApiException(RuntimeException ex, WebRequest request) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request);

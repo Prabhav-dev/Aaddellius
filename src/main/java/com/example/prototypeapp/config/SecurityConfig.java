@@ -24,6 +24,8 @@ public class SecurityConfig {
                                 "/",
                                 "/chatbot",
                                 "/image-generator",
+                                "/connection",
+                                "/product",
                                 "/profile/**",
                                 "/video",
                                 "/license",
@@ -32,6 +34,7 @@ public class SecurityConfig {
                                 "/images/**",
                                 "/api/chatbot/**",
                                 "/api/imagegen/**",
+                                "/api/connections/**",
                                 "/error",
                                 "/error/**"
                         ).permitAll()

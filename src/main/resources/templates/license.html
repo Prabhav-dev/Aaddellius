@@ -12,7 +12,7 @@
 </head>
 <body>
 
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container mt-5">
     <h1 class="display-5 text-primary mb-4">Project License (MIT)</h1>
@@ -32,7 +32,7 @@
     </div>
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 
 </body>
 </html>

@@ -7,18 +7,41 @@
           crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body>
-<h1>User Profile Saved!</h1>
-<p>ID: <span th:text="${profile.id}">1</span></p>
-<p>Name: <span th:text="${profile.name}">John Doe</span></p>
-<p>Email: <span th:text="${profile.email}">john@example.com</span></p>
-<p>Bio: <span th:text="${profile.bio}">A short bio.</span></p>
-<hr/>
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container mt-5">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Entrepreneur Profile</span>
+            <span class="badge bg-secondary" th:text="'ID #' + ${profile.id}">ID #1</span>
+        </div>
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <img th:if="${profile.avatarUrl != null}" th:src="${profile.avatarUrl}" alt="Profile Avatar"
+                     width="64" height="64" class="rounded-circle border border-info" style="object-fit: cover;">
+                <div>
+                    <h2 class="h4 mb-1" th:text="${profile.name}">John Doe</h2>
+                    <div class="text-info" th:if="${profile.startupName != null or profile.role != null}">
+                        <span th:text="${profile.role}">Founder</span>
+                        <span th:if="${profile.role != null and profile.startupName != null}"> @ </span>
+                        <span th:text="${profile.startupName}">Startup</span>
+                    </div>
+                </div>
+            </div>
+            <p><strong>Email:</strong> <span th:text="${profile.email}">john@example.com</span></p>
+            <p th:if="${profile.city != null or profile.country != null}">
+                <strong>Location:</strong>
+                <span th:text="${profile.city}">City</span><span th:if="${profile.city != null and profile.country != null}">, </span><span th:text="${profile.country}">Country</span>
+            </p>
+            <p><strong>Bio:</strong> <span th:text="${profile.bio ?: 'No bio provided.'}">A short bio.</span></p>
+            <div class="d-flex gap-2 mt-4">
+                <a th:href="@{/connection}" class="btn btn-primary">View World Map</a>
+                <a th:href="@{/profile/create}" class="btn btn-secondary">Create Another Profile</a>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
-<p><a href="/profile/create">Create Another Profile</a></p>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 </body>
 </html>

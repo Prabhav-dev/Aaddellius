@@ -21,4 +21,12 @@ public class ImageRequest {
     @NotBlank(message = "size is required.")
     @Pattern(regexp = "^(256x256|512x512|1024x1024)$", message = "size must be one of: 256x256, 512x512, 1024x1024.")
     private String size = "512x512";
+
+    @Pattern(regexp = "^(general|logo|brand_mark|product_hero)$",
+            message = "preset must be one of: general, logo, brand_mark, product_hero.")
+    private String preset = "general";
+
+    @Pattern(regexp = "^(1:1|16:9|4:3|9:16)$",
+            message = "aspectRatio must be one of: 1:1, 16:9, 4:3, 9:16.")
+    private String aspectRatio = "1:1";
 }

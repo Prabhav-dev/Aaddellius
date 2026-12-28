@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="steelBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11161d"/>
+      <stop offset="50%" stop-color="#1d2632"/>
+      <stop offset="100%" stop-color="#0f141a"/>
+    </linearGradient>
+    <pattern id="anodizedGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-opacity="0.06"/>
+      <line x1="0" y1="32" x2="64" y2="32" stroke="#e2e8f0" stroke-width="0.4" stroke-opacity="0.025"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#steelBase)"/>
+  <rect width="1600" height="900" fill="url(#anodizedGrid)"/>
+</svg>

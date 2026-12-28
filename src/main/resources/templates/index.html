@@ -10,7 +10,7 @@
           crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/css/style.css}"> </head>
 <body>
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container text-center mt-5">
     <h1 class="display-4 text-primary mb-4">Welcome to Your Aaddellius Prototype!</h1>
@@ -38,12 +38,6 @@
 
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
-        <a th:href="@{/profile/create}" class="btn btn-primary btn-lg">Join our Community</a>
-        <a th:href="@{/chatbot}" class="btn btn-secondary btn-lg">Tips and Tricks</a>
-    </div>
-</div>
-
-<div th:replace="fragments/header :: bootstrap_js"></div>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 </body>
 </html>

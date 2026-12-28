@@ -1,9 +1,8 @@
 /* src/main/resources/static/css/style.css */
 
 body {
-    /* FIX: Using a reliable CDN URL instead of a local file path */
-    background-image: url('https://e0.pxfuel.com/wallpapers/134/761/desktop-wallpaper-black-background-metal-1920%C3%971440-13-507f977a064c7-8556-w-m-physical-theatre-black-and-grey.jpg');
-
+    background-color: #0e1116;
+    background-image: linear-gradient(145deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -12,52 +11,100 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    color: #eeeeee; /* Light text color for dark background */
+    color: #f1f5f9;
+    transition: background-image 0.25s ease-in-out, background-color 0.25s ease-in-out;
 }
 
-/* Container transparency (allowing background to show) */
+body[data-bg-theme="brushed-titanium"] {
+    background-image: url('/images/backgrounds/brushed-titanium.svg');
+}
+
+body[data-bg-theme="dark-gunmetal"] {
+    background-image: url('/images/backgrounds/dark-gunmetal.svg');
+}
+
+body[data-bg-theme="anodized-steel"] {
+    background-image: url('/images/backgrounds/anodized-steel.svg');
+}
+
+.navbar {
+    background-color: rgba(13, 17, 23, 0.92) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+/* High-contrast container surface */
 .container {
-    background-color: rgba(0, 0, 0, 0.6) !important; /* Dark, 60% opaque */
-    border-radius: 8px;
+    background-color: rgba(15, 20, 27, 0.84) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
     padding: 30px;
-    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
-    margin-top: 50px;
-    margin-bottom: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    margin-top: 40px;
+    margin-bottom: 40px;
     flex-grow: 1;
 }
 
-/* Card transparency */
+/* Metallic card styling */
 .card {
-    background-color: rgba(255, 255, 255, 0.1) !important; /* Light, 90% transparent */
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(24, 30, 39, 0.88) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    color: #f1f5f9;
 }
 
-/* Style for card headers */
 .card-header {
-    background-color: #330066 !important;
-    color: white;
-    font-weight: bold;
-}
-
-/* Style buttons */
-.btn-primary {
-    background-color: #6a11cb !important;
-    border-color: #6a11cb !important;
-}
-
-.btn-secondary {
-    background-color: #2575fc !important;
-    border-color: #2575fc !important;
+    background-color: rgba(30, 41, 59, 0.95) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+    color: #f8fafc;
+    font-weight: 600;
 }
 
 .card-body {
     text-align: left;
-    color: #eeeeee;
+    color: #e2e8f0;
 }
 
-/* Ensure form control backgrounds are transparent for the dark theme */
-.form-control {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    color: #eeeeee !important;
-    border-color: rgba(255, 255, 255, 0.3) !important;
+.btn-primary {
+    background-color: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: #0369a1 !important;
+    border-color: #0369a1 !important;
+}
+
+.btn-secondary {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.btn-secondary:hover {
+    background-color: #475569 !important;
+    border-color: #64748b !important;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+.form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+.form-select option {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+.theme-picker-select {
+    min-width: 155px;
+    font-size: 0.85rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
 }

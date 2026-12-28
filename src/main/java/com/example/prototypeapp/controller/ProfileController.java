@@ -3,6 +3,7 @@ package com.example.prototypeapp.controller;
 import com.example.prototypeapp.exception.ResourceNotFoundException;
 import com.example.prototypeapp.model.UserProfile;
 import com.example.prototypeapp.repository.UserProfileRepository;
+import com.example.prototypeapp.service.ProfileSanitizer;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,6 +20,9 @@ public class ProfileController {
 
     @Autowired
     private UserProfileRepository repository;
+
+    @Autowired
+    private ProfileSanitizer sanitizer;
 
     /**
      * GET /profile/create
@@ -40,10 +44,11 @@ public class ProfileController {
             return "profile-form";
         }
 
-        profile.setName(profile.getName().trim());
-        profile.setEmail(profile.getEmail().trim());
-        if (profile.getBio() != null) {
-            profile.setBio(profile.getBio().trim());
+        try {
+            sanitizer.sanitizeAndValidate(profile);
+        } catch (IllegalArgumentException ex) {
+            bindingResult.reject("profile.invalid", ex.getMessage());
+            return "profile-form";
         }
 
         UserProfile savedProfile = repository.save(profile);

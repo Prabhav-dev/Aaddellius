@@ -9,34 +9,80 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container mt-5">
     <h1 class="mb-4 text-light">Create User Profile</h1>
 
     <form action="#" th:action="@{/profile/save}" th:object="${profile}" method="post">
-        <div class="mb-3">
-            <label for="nameInput" class="form-label text-light">Name:</label>
-            <input type="text" th:field="*{name}" class="form-control" id="nameInput" maxlength="100" required/>
-            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
         </div>
 
-        <div class="mb-3">
-            <label for="emailInput" class="form-label text-light">Email:</label>
-            <input type="email" th:field="*{email}" class="form-control" id="emailInput" maxlength="150" required/>
-            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nameInput" class="form-label text-light">Name:</label>
+                <input type="text" th:field="*{name}" class="form-control" id="nameInput" maxlength="100" required/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="emailInput" class="form-label text-light">Email:</label>
+                <input type="email" th:field="*{email}" class="form-control" id="emailInput" maxlength="150" required/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="startupInput" class="form-label text-light">Startup / Venture (optional):</label>
+                <input type="text" th:field="*{startupName}" class="form-control" id="startupInput" maxlength="120"/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('startupName')}" th:errors="*{startupName}"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="roleInput" class="form-label text-light">Role (optional):</label>
+                <input type="text" th:field="*{role}" class="form-control" id="roleInput" maxlength="100"/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="cityInput" class="form-label text-light">City (optional):</label>
+                <input type="text" th:field="*{city}" class="form-control" id="cityInput" maxlength="100"/>
+            </div>
+
+            <div class="col-md-6">
+                <label for="countryInput" class="form-label text-light">Country (optional):</label>
+                <input type="text" th:field="*{country}" class="form-control" id="countryInput" maxlength="100"/>
+            </div>
+
+            <div class="col-md-4">
+                <label for="latInput" class="form-label text-light">Latitude (optional):</label>
+                <input type="number" step="any" min="-90" max="90" th:field="*{latitude}" class="form-control" id="latInput"/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+            </div>
+
+            <div class="col-md-4">
+                <label for="lngInput" class="form-label text-light">Longitude (optional):</label>
+                <input type="number" step="any" min="-180" max="180" th:field="*{longitude}" class="form-control" id="lngInput"/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+            </div>
+
+            <div class="col-md-4">
+                <label for="avatarInput" class="form-label text-light">Avatar URL (optional):</label>
+                <input type="url" th:field="*{avatarUrl}" class="form-control" id="avatarInput" maxlength="2000" placeholder="https://..."/>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}"></div>
+            </div>
+
+            <div class="col-12">
+                <label for="bioInput" class="form-label text-light">Bio:</label>
+                <textarea th:field="*{bio}" class="form-control" id="bioInput" maxlength="500" rows="3"></textarea>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></div>
+            </div>
         </div>
 
-        <div class="mb-3">
-            <label for="bioInput" class="form-label text-light">Bio:</label>
-            <textarea th:field="*{bio}" class="form-control" id="bioInput" maxlength="500" rows="3"></textarea>
-            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></div>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Save Profile</button>
+        <button type="submit" class="btn btn-primary mt-3">Save Profile</button>
     </form>
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 </body>
 </html>

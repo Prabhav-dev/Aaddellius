@@ -1,35 +1,53 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>AI Image Generator</title>
+    <title>AI Brand &amp; Image Studio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
-<div th:replace="fragments/header :: navbar"></div>
+<div th:replace="~{fragments/header :: navbar}"></div>
 
 <div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8 col-md-10">
-            <h1 class="display-5 text-center text-light mb-2">Text-to-Image Generator</h1>
+        <div class="col-lg-9 col-md-10">
+            <h1 class="display-5 text-center text-light mb-2">Brand &amp; Asset Image Studio</h1>
             <p class="text-center text-info mb-4">
-                <span class="badge bg-info text-dark">Demo Mode</span>
-                Generates labeled local preview images (1&ndash;4 images, 256x256 to 1024x1024).
+                <span id="mode-badge" class="badge bg-info text-dark">Gemini / Demo Fallback</span>
+                Generate startup logos, brand marks, and product hero assets (1&ndash;4 images).
             </p>
 
             <div class="row g-2 mb-3">
-                <div class="col-md-6">
-                    <label for="image-size-select" class="form-label text-light">Image Size</label>
+                <div class="col-md-3">
+                    <label for="image-preset-select" class="form-label text-light">Use Case Preset</label>
+                    <select id="image-preset-select" class="form-select">
+                        <option value="logo" selected>Startup Logo</option>
+                        <option value="brand_mark">Brand Mark / Icon</option>
+                        <option value="product_hero">Product / Hero Asset</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="image-aspect-select" class="form-label text-light">Aspect Ratio</label>
+                    <select id="image-aspect-select" class="form-select">
+                        <option value="1:1" selected>1:1 (Square)</option>
+                        <option value="16:9">16:9 (Hero Wide)</option>
+                        <option value="4:3">4:3 (Card)</option>
+                        <option value="9:16">9:16 (Mobile)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="image-size-select" class="form-label text-light">Preview Size</label>
                     <select id="image-size-select" class="form-select">
                         <option value="256x256">256x256</option>
                         <option value="512x512" selected>512x512</option>
                         <option value="1024x1024">1024x1024</option>
                     </select>
                 </div>
-                <div class="col-md-6">
-                    <label for="image-count-select" class="form-label text-light">Number of Images</label>
+                <div class="col-md-3">
+                    <label for="image-count-select" class="form-label text-light">Count</label>
                     <select id="image-count-select" class="form-select">
                         <option value="1" selected>1</option>
                         <option value="2">2</option>
@@ -39,16 +57,34 @@
                 </div>
             </div>
 
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-sm btn-secondary preset-chip"
+                        data-preset="logo"
+                        data-prompt="SolarGrid geometric sun emblem in brushed silver and cyan">
+                    Logo: SolarGrid
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary preset-chip"
+                        data-preset="brand_mark"
+                        data-prompt="Minimalist anvil and circuit monogram for fintech startup">
+                    Brand Mark: FinTech
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary preset-chip"
+                        data-preset="product_hero"
+                        data-prompt="Sleek portable water purifier on dark slate studio table">
+                    Hero: Hardware Product
+                </button>
+            </div>
+
             <div class="input-group mb-4">
                 <input type="text" id="image-prompt-input" class="form-control" minlength="3" maxlength="500"
-                       placeholder="Enter your image prompt (3-500 chars, e.g., 'a cat flying in space')..." aria-label="Image prompt">
+                       placeholder="Describe your logo, brand mark, or product visual (3-500 chars)..." aria-label="Image prompt">
                 <button class="btn btn-primary" type="button" id="generate-image-btn">
                     <i class="fas fa-magic"></i> Generate Image
                 </button>
             </div>
 
             <div id="image-display-area" class="text-center p-3 rounded"
-                 style="min-height: 400px; border: 2px dashed rgba(255, 255, 255, 0.3); background-color: rgba(0, 0, 0, 0.2);">
+                 style="min-height: 400px; border: 2px dashed rgba(148, 163, 184, 0.3); background-color: rgba(0, 0, 0, 0.25);">
                 <p class="text-secondary mt-5">Your generated image will appear here.</p>
             </div>
 
@@ -62,15 +98,25 @@
     </div>
 </div>
 
-<div th:replace="fragments/header :: bootstrap_js"></div>
+<div th:replace="~{fragments/header :: bootstrap_js}"></div>
 
 <script th:inline="none">
     const imagePromptInput = document.getElementById('image-prompt-input');
+    const imagePresetSelect = document.getElementById('image-preset-select');
+    const imageAspectSelect = document.getElementById('image-aspect-select');
     const imageSizeSelect = document.getElementById('image-size-select');
     const imageCountSelect = document.getElementById('image-count-select');
     const generateImageBtn = document.getElementById('generate-image-btn');
     const imageDisplayArea = document.getElementById('image-display-area');
     const loadingSpinner = document.getElementById('loading-spinner');
+    const modeBadge = document.getElementById('mode-badge');
+
+    document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            imagePresetSelect.value = btn.dataset.preset;
+            imagePromptInput.value = btn.dataset.prompt;
+        });
+    });
 
     function showMessage(text, cssClass) {
         imageDisplayArea.innerHTML = '';
@@ -97,6 +143,8 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     prompt: prompt,
+                    preset: imagePresetSelect.value,
+                    aspectRatio: imageAspectSelect.value,
                     size: imageSizeSelect.value,
                     numberOfImages: Number(imageCountSelect.value)
                 })
@@ -105,6 +153,14 @@
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
                 throw new Error(data.message || data.error || `Request failed (${response.status})`);
+            }
+
+            if (data.demoMode) {
+                modeBadge.className = 'badge bg-info text-dark';
+                modeBadge.textContent = 'Demo Mode';
+            } else {
+                modeBadge.className = 'badge bg-success';
+                modeBadge.textContent = 'Gemini AI Live';
             }
 
             if (data.notice) {

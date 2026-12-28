@@ -24,7 +24,7 @@ class PageAndSecurityTest {
     private MockMvc mockMvc;
 
     @ParameterizedTest
-    @ValueSource(strings = {"/", "/chatbot", "/image-generator", "/profile/create", "/video", "/license"})
+    @ValueSource(strings = {"/", "/chatbot", "/image-generator", "/connection", "/product", "/profile/create", "/video", "/license"})
     void publicPagesLoadSuccessfully(String path) throws Exception {
         mockMvc.perform(get(path))
                 .andExpect(status().isOk())
