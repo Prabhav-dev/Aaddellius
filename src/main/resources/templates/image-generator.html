@@ -64,7 +64,7 @@
 
 <div th:replace="fragments/header :: bootstrap_js"></div>
 
-<script>
+<script th:inline="none">
     const imagePromptInput = document.getElementById('image-prompt-input');
     const imageSizeSelect = document.getElementById('image-size-select');
     const imageCountSelect = document.getElementById('image-count-select');
