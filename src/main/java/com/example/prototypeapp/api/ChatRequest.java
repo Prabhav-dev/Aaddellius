@@ -1,13 +1,13 @@
 package com.example.prototypeapp.api;
 
-import lombok.Data; // Provides getPrompt(), setPrompt(), etc.
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class ChatRequest {
 
-    private String prompt; // <--- The field for which getPrompt() is generated
-
-    // The Lombok @Data annotation automatically generates:
-    // - public String getPrompt()
-    // - public void setPrompt(String prompt)
+    @NotBlank(message = "Prompt cannot be empty.")
+    @Size(max = 4000, message = "Prompt must be at most 4000 characters.")
+    private String prompt;
 }
